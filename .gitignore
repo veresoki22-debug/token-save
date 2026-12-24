@@ -1,0 +1,14 @@
+node_modules
+out
+dist
+release
+*.log
+.idea/
+.pytest_cache/
+__pycache__/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak
+load-data.db
+spikes/tmp-tools/

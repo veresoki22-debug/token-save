@@ -1,0 +1,13 @@
+appId: com.universalagent.client
+productName: Universal Agent Client
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
