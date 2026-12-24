@@ -1,6 +1,7 @@
 // ST-506: нагрузочная проверка живого окна (1000 диалогов / 1000 сообщений).
 // Запуск: npx electron out/main/index.js --remote-debugging-port=9222 & node tools/perf-check.mjs
 import { connect } from './e2e-cdp.mjs';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const cdp = await connect(9222, 20_000);
 const evalJs = async (expr) => {
@@ -12,7 +13,7 @@ const evalJs = async (expr) => {
   if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 300));
   return r.result?.value;
 };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const sleep = delay;
 const report = [];
 const measure = (name, value, budget) => {
   const ok = budget === undefined || (value >= 0 && value <= budget);
@@ -32,7 +33,10 @@ const waitCond = (condExpr, timeoutMs = 10_000) =>
     t();
   })`);
 
-console.log('INFO sidebar items:', await evalJs(`document.querySelectorAll('.sidebar-item').length`));
+console.log(
+  'INFO sidebar items:',
+  await evalJs(`document.querySelectorAll('.sidebar-item').length`)
+);
 
 // 0) окно готово
 const ready = await waitCond(`!!document.querySelector('.sidebar')`);
@@ -41,7 +45,10 @@ if (!ready) {
   process.exit(1);
 }
 await waitCond(`document.querySelectorAll('.sidebar-item').length > 0`, 15_000);
-console.log('INFO sidebar items после загрузки:', await evalJs(`document.querySelectorAll('.sidebar-item').length`));
+console.log(
+  'INFO sidebar items после загрузки:',
+  await evalJs(`document.querySelectorAll('.sidebar-item').length`)
+);
 
 // 1) прокрутка списка 1000 диалогов
 const listScroll = await evalJs(`(() => {
@@ -71,7 +78,10 @@ const openMs = await evalJs(`(async () => {
   return ok ? Math.round(performance.now() - t0) : -2;
 })()`);
 measure('открытие диалога со 100+ сообщений, мс', openMs, 3000);
-console.log('INFO сообщений отрисовано:', await evalJs(`document.querySelectorAll('.message').length`));
+console.log(
+  'INFO сообщений отрисовано:',
+  await evalJs(`document.querySelectorAll('.message').length`)
+);
 
 // 3) прокрутка длинной истории
 const chatScroll = await evalJs(`(() => {
