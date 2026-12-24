@@ -1,5 +1,7 @@
 # Universal Agent Client
 
+**English | [Русский](README.ru.md)**
+
 A desktop client for CLI AI agents (**Kimi Code** and **OpenCode**) with automatic English translation, MCP servers, voice input and permission control — all in one clean dark window.
 
 ## Why
