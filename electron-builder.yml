@@ -11,3 +11,5 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+npmRebuild: false
+buildDependenciesFromSource: false
